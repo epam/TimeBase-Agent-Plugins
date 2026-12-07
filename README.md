@@ -1,6 +1,6 @@
 # TimeBase Agent Plugins
 
-TimeBase plugins for Cursor, VSCode, Claude Code, OpenAI Codex, Gemini CLI, Antigravity CLI, and any tool supporting the Open Plugin standard.
+TimeBase plugins for Cursor (Grok Build), VSCode, Claude Code, OpenAI Codex, Gemini CLI, Antigravity CLI, and any tool supporting the Open Plugin standard.
 
 Includes MCP tools and skills for QQL, TimeBase client development, WebAdmin integration, and troubleshooting.
 
@@ -21,23 +21,30 @@ uvx -V
 ### 2. Install plugin in your tool
 
 <details>
-<summary>Cursor</summary>
+<summary>Cursor (Grok Build)</summary>
 
-Clone this repository as a local plugin.
+Install from the Cursor Marketplace, search for `timebase` in the `Customize` menu, or run in chat:
 
-macOS/Linux:
-
-```bash
-git clone https://github.com/epam/TimeBase-Agent-Plugins.git ~/.cursor/plugins/local/timebase
+```
+/add-plugin timebase
 ```
 
-Windows:
+By default, the bundled MCP server connects to `dxtick://localhost:8011`. To customize the connection or authentication settings, disable the plugin's `timebase` server in `Customize > MCP` and add a custom entry to `~/.cursor/mcp.json` (global) or `.cursor/mcp.json` (project) based on [mcp.json](mcp.json):
 
-```bash
-git clone https://github.com/epam/TimeBase-Agent-Plugins.git %USERPROFILE%\.cursor\plugins\local\timebase
+```json
+{
+  "mcpServers": {
+    "timebase": {
+      "command": "uvx",
+      "args": ["-p", "3.14", "--from", "timebase-mcp[all]", "timebase-mcp"],
+      "env": {
+        "TIMEBASE_URL": "dxtick://localhost:8011"
+      }
+    }
+  }
+}
 ```
 
-Open `Cursor Settings > Plugins > TimeBase Plugin > TimeBase MCP` to edit configuration.  
 Available options: [MCP configuration](https://github.com/epam/TimeBase-MCP/blob/main/docs/reference/environment-variables.md).
 
 </details>
@@ -183,9 +190,11 @@ This repository follows the [Open Plugin](https://open-plugins.com/) standard, s
 Updating the plugin updates the pinned TimeBase MCP version. You do not need to update TimeBase MCP separately.
 
 <details>
-<summary>Cursor</summary>
+<summary>Cursor (Grok Build)</summary>
 
-If you cloned the plugin locally, pull the latest changes:
+Plugins installed from the Cursor Marketplace update automatically when the app starts or regains focus.
+
+If you previously cloned the plugin locally, pull the latest changes:
 
 macOS/Linux:
 
@@ -303,7 +312,7 @@ Refer to your tool's documentation for updating plugins installed from a reposit
 
 #### npx skills (recommended)
 
-Works for Claude Code, Cursor, VSCode and any other tool supporting the [Agent Skills](https://agentskills.io/home) open standard.
+Works for Claude Code, Cursor (Grok Build), VSCode and any other tool supporting the [Agent Skills](https://agentskills.io/home) open standard.
 
 ```bash
 npx skills add https://github.com/epam/TimeBase-Agent-Plugins.git
