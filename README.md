@@ -1,10 +1,10 @@
 # TimeBase Agent Plugins
 
-TimeBase plugins for Cursor (Grok Build), VSCode, Claude Code, OpenAI Codex, Gemini CLI, Antigravity CLI, and any tool supporting the Open Plugin standard.
+Agent plugin for [TimeBase](https://timebase.info/), a high-performance time-series database, supporting Cursor (Grok Build), VSCode, Claude Code, OpenAI Codex, Gemini CLI, Antigravity CLI, and any tool compatible with the Open Plugin standard.
 
-Includes MCP tools and skills for QQL, TimeBase client development, WebAdmin integration, and troubleshooting.
+It bundles [TimeBase MCP](https://github.com/epam/TimeBase-MCP) with specialized skills that help AI agents write and validate QQL queries and stream schemas, build client applications (Python, Java, C#, C++), integrate with the WebAdmin API, and troubleshoot TimeBase issues.
 
-If you only need skills, jump to [Skills](#skills).
+If you only need the skills without MCP, jump to [Skills](#skills).
 
 ## Quickstart
 
