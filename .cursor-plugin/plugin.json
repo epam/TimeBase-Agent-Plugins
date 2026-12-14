@@ -10,5 +10,262 @@
   "repository": "https://github.com/epam/TimeBase-Agent-Plugins",
   "license": "Apache-2.0",
   "keywords": ["timebase", "time-series", "db", "qql", "financial-data"],
-  "mcpServers": "mcp.json"
+  "variables": {
+    "type": "object",
+    "properties": {
+      "TIMEBASE_URL": {
+        "type": "string",
+        "title": "TimeBase URL",
+        "description": "TimeBase native connection URL",
+        "default": "dxtick://localhost:8011"
+      },
+      "TIMEBASE_SERVERS": {
+        "type": "string",
+        "title": "TimeBase servers",
+        "description": "Multi-server list: JSON array string or path to a JSON file",
+        "default": ""
+      },
+      "TIMEBASE_AUTH_MODE": {
+        "type": "string",
+        "title": "Auth mode",
+        "description": "Outbound auth mode: auto, none, basic, oauth2_client_credentials, or interactive",
+        "enum": ["auto", "none", "basic", "oauth2_client_credentials", "interactive"],
+        "default": "auto"
+      },
+      "TIMEBASE_USERNAME": {
+        "type": "string",
+        "title": "Username",
+        "description": "Username for basic auth; optional username override for oauth2_client_credentials",
+        "default": ""
+      },
+      "TIMEBASE_PASSWORD": {
+        "type": "string",
+        "title": "Password",
+        "description": "Password for basic auth",
+        "default": ""
+      },
+      "TIMEBASE_READ_ONLY": {
+        "type": "boolean",
+        "title": "Read-only mode",
+        "description": "Whether to open TimeBase connections in read-only mode",
+        "default": false
+      },
+      "TIMEBASE_HTTP_URL": {
+        "type": "string",
+        "title": "TimeBase HTTP URL",
+        "description": "Optional TimeBase HTTP API base URL override for OAuth discovery and HTTP diagnostics",
+        "default": ""
+      },
+      "TIMEBASE_OAUTH2_TOKEN_URL": {
+        "type": "string",
+        "title": "OAuth2 token URL",
+        "description": "Token endpoint for outbound service-account client credentials",
+        "default": ""
+      },
+      "TIMEBASE_OAUTH2_CLIENT_ID": {
+        "type": "string",
+        "title": "OAuth2 client ID",
+        "description": "OAuth2 client ID for service-account auth or local interactive login override",
+        "default": ""
+      },
+      "TIMEBASE_OAUTH2_CLIENT_SECRET": {
+        "type": "string",
+        "title": "OAuth2 client secret",
+        "description": "OAuth2 client secret for service-account auth",
+        "default": ""
+      },
+      "TIMEBASE_OAUTH2_SCOPE": {
+        "type": "string",
+        "title": "OAuth2 scope",
+        "description": "Optional space-delimited OAuth2 scopes for service-account or local interactive auth",
+        "default": ""
+      },
+      "TIMEBASE_OAUTH2_TOKEN_PARAMS": {
+        "type": "string",
+        "title": "OAuth2 token params",
+        "description": "Optional JSON object of extra client-credentials token form parameters",
+        "default": ""
+      },
+      "DXAPI_SSL_TERMINATION": {
+        "type": "boolean",
+        "title": "SSL termination",
+        "description": "Whether SSL termination is required when connecting to TimeBase",
+        "default": false
+      },
+      "DXAPI_SSL_CERT_FILE": {
+        "type": "string",
+        "title": "SSL certificate file",
+        "description": "Optional path to a DER certificate file",
+        "default": ""
+      },
+      "DXAPI_SSL_TRUST_ALL": {
+        "type": "boolean",
+        "title": "Trust all SSL certificates",
+        "description": "Whether SSL certificate verification should be disabled",
+        "default": false
+      },
+      "TIMEBASE_WEBADMIN_URL": {
+        "type": "string",
+        "title": "WebAdmin URL",
+        "description": "Optional TimeBase WebAdmin base URL, for example http://localhost:8099",
+        "default": ""
+      },
+      "TIMEBASE_WEBADMIN_AUTH_MODE": {
+        "type": "string",
+        "title": "WebAdmin auth mode",
+        "description": "Optional WebAdmin auth mode: password, interactive, client_credentials, or bearer_file (password and API-key need no mode)",
+        "enum": ["", "password", "interactive", "client_credentials", "bearer_file"],
+        "default": ""
+      },
+      "TIMEBASE_WEBADMIN_USERNAME": {
+        "type": "string",
+        "title": "WebAdmin username",
+        "description": "Username for WebAdmin built-in password auth",
+        "default": ""
+      },
+      "TIMEBASE_WEBADMIN_PASSWORD": {
+        "type": "string",
+        "title": "WebAdmin password",
+        "description": "Password for WebAdmin built-in password auth",
+        "default": ""
+      },
+      "TIMEBASE_WEBADMIN_API_KEY": {
+        "type": "string",
+        "title": "WebAdmin API key",
+        "description": "WebAdmin API-key name for basic or session authentication",
+        "default": ""
+      },
+      "TIMEBASE_WEBADMIN_API_SECRET": {
+        "type": "string",
+        "title": "WebAdmin API secret",
+        "description": "Secret for basic signed WebAdmin API-key requests",
+        "default": ""
+      },
+      "TIMEBASE_WEBADMIN_PRIVATE_KEY_FILE": {
+        "type": "string",
+        "title": "WebAdmin private key file",
+        "description": "Path to an RSA PEM private key file for WebAdmin session API keys",
+        "default": ""
+      },
+      "TIMEBASE_WEBADMIN_SESSION_LOGIN_ROOT": {
+        "type": "string",
+        "title": "WebAdmin session login root",
+        "description": "Optional local session login path (default: /session/login); configure only with a session private key file",
+        "default": ""
+      },
+      "TIMEBASE_WEBADMIN_CLIENT_ID": {
+        "type": "string",
+        "title": "WebAdmin OAuth client ID",
+        "description": "OAuth client ID for WebAdmin interactive or client_credentials auth",
+        "default": ""
+      },
+      "TIMEBASE_WEBADMIN_CLIENT_SECRET": {
+        "type": "string",
+        "title": "WebAdmin OAuth client secret",
+        "description": "OAuth client secret for WebAdmin client_credentials auth",
+        "default": ""
+      },
+      "TIMEBASE_WEBADMIN_ISSUER_URL": {
+        "type": "string",
+        "title": "WebAdmin OAuth issuer URL",
+        "description": "Trusted HTTPS issuer URL for WebAdmin interactive OAuth",
+        "default": ""
+      },
+      "TIMEBASE_WEBADMIN_SCOPE": {
+        "type": "string",
+        "title": "WebAdmin OAuth scope",
+        "description": "Space-separated OAuth scopes for WebAdmin interactive or client_credentials auth",
+        "default": ""
+      },
+      "TIMEBASE_WEBADMIN_REDIRECT_URI": {
+        "type": "string",
+        "title": "WebAdmin OAuth redirect URI",
+        "description": "Registered HTTP loopback callback URI for WebAdmin interactive OAuth",
+        "default": ""
+      },
+      "TIMEBASE_WEBADMIN_TOKEN_URL": {
+        "type": "string",
+        "title": "WebAdmin OAuth token URL",
+        "description": "Trusted HTTPS token endpoint for WebAdmin client_credentials auth",
+        "default": ""
+      },
+      "TIMEBASE_WEBADMIN_TOKEN_FILE": {
+        "type": "string",
+        "title": "WebAdmin token file",
+        "description": "Path to a private API access-token file for WebAdmin bearer_file auth",
+        "default": ""
+      },
+      "MCP_HOST": {
+        "type": "string",
+        "title": "MCP host",
+        "description": "Loopback host used for local interactive OAuth redirects",
+        "default": "127.0.0.1"
+      },
+      "MCP_PORT": {
+        "type": "string",
+        "title": "MCP port",
+        "description": "Loopback port used for local interactive OAuth redirects",
+        "default": "8000"
+      },
+      "MCP_OPERATION_TIMEOUT_SECONDS": {
+        "type": "string",
+        "title": "Operation timeout (seconds)",
+        "description": "Per-operation timeout in seconds (0 disables)",
+        "default": "60"
+      },
+      "MCP_LOG_LEVEL": {
+        "type": "string",
+        "title": "Log level",
+        "description": "Log verbosity: DEBUG, INFO, WARNING, ERROR, or CRITICAL",
+        "enum": ["DEBUG", "INFO", "WARNING", "ERROR", "CRITICAL"],
+        "default": "INFO"
+      }
+    }
+  },
+  "mcpServers": {
+    "timebase": {
+      "command": "uvx",
+      "args": [
+        "-p", "3.14",
+        "--from", "timebase-mcp[all]==0.2.9",
+        "timebase-mcp"
+      ],
+      "env": {
+        "TIMEBASE_URL": "${TIMEBASE_URL}",
+        "TIMEBASE_SERVERS": "${TIMEBASE_SERVERS}",
+        "TIMEBASE_AUTH_MODE": "${TIMEBASE_AUTH_MODE}",
+        "TIMEBASE_USERNAME": "${TIMEBASE_USERNAME}",
+        "TIMEBASE_PASSWORD": "${TIMEBASE_PASSWORD}",
+        "TIMEBASE_READ_ONLY": "${TIMEBASE_READ_ONLY}",
+        "TIMEBASE_HTTP_URL": "${TIMEBASE_HTTP_URL}",
+        "TIMEBASE_OAUTH2_TOKEN_URL": "${TIMEBASE_OAUTH2_TOKEN_URL}",
+        "TIMEBASE_OAUTH2_CLIENT_ID": "${TIMEBASE_OAUTH2_CLIENT_ID}",
+        "TIMEBASE_OAUTH2_CLIENT_SECRET": "${TIMEBASE_OAUTH2_CLIENT_SECRET}",
+        "TIMEBASE_OAUTH2_SCOPE": "${TIMEBASE_OAUTH2_SCOPE}",
+        "TIMEBASE_OAUTH2_TOKEN_PARAMS": "${TIMEBASE_OAUTH2_TOKEN_PARAMS}",
+        "DXAPI_SSL_TERMINATION": "${DXAPI_SSL_TERMINATION}",
+        "DXAPI_SSL_CERT_FILE": "${DXAPI_SSL_CERT_FILE}",
+        "DXAPI_SSL_TRUST_ALL": "${DXAPI_SSL_TRUST_ALL}",
+        "TIMEBASE_WEBADMIN_URL": "${TIMEBASE_WEBADMIN_URL}",
+        "TIMEBASE_WEBADMIN_AUTH_MODE": "${TIMEBASE_WEBADMIN_AUTH_MODE}",
+        "TIMEBASE_WEBADMIN_USERNAME": "${TIMEBASE_WEBADMIN_USERNAME}",
+        "TIMEBASE_WEBADMIN_PASSWORD": "${TIMEBASE_WEBADMIN_PASSWORD}",
+        "TIMEBASE_WEBADMIN_API_KEY": "${TIMEBASE_WEBADMIN_API_KEY}",
+        "TIMEBASE_WEBADMIN_API_SECRET": "${TIMEBASE_WEBADMIN_API_SECRET}",
+        "TIMEBASE_WEBADMIN_PRIVATE_KEY_FILE": "${TIMEBASE_WEBADMIN_PRIVATE_KEY_FILE}",
+        "TIMEBASE_WEBADMIN_SESSION_LOGIN_ROOT": "${TIMEBASE_WEBADMIN_SESSION_LOGIN_ROOT}",
+        "TIMEBASE_WEBADMIN_CLIENT_ID": "${TIMEBASE_WEBADMIN_CLIENT_ID}",
+        "TIMEBASE_WEBADMIN_CLIENT_SECRET": "${TIMEBASE_WEBADMIN_CLIENT_SECRET}",
+        "TIMEBASE_WEBADMIN_ISSUER_URL": "${TIMEBASE_WEBADMIN_ISSUER_URL}",
+        "TIMEBASE_WEBADMIN_SCOPE": "${TIMEBASE_WEBADMIN_SCOPE}",
+        "TIMEBASE_WEBADMIN_REDIRECT_URI": "${TIMEBASE_WEBADMIN_REDIRECT_URI}",
+        "TIMEBASE_WEBADMIN_TOKEN_URL": "${TIMEBASE_WEBADMIN_TOKEN_URL}",
+        "TIMEBASE_WEBADMIN_TOKEN_FILE": "${TIMEBASE_WEBADMIN_TOKEN_FILE}",
+        "MCP_HOST": "${MCP_HOST}",
+        "MCP_PORT": "${MCP_PORT}",
+        "MCP_OPERATION_TIMEOUT_SECONDS": "${MCP_OPERATION_TIMEOUT_SECONDS}",
+        "MCP_LOG_LEVEL": "${MCP_LOG_LEVEL}"
+      }
+    }
+  }
 }
