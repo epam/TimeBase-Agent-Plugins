@@ -9,13 +9,23 @@
       "envVar": "TIMEBASE_URL"
     },
     {
+      "name": "TimeBase servers",
+      "description": "Optional multi-server list: JSON array string or path to a JSON file.",
+      "envVar": "TIMEBASE_SERVERS"
+    },
+    {
+      "name": "Auth mode",
+      "description": "Optional outbound auth mode: auto, none, basic, oauth2_client_credentials, or interactive.",
+      "envVar": "TIMEBASE_AUTH_MODE"
+    },
+    {
       "name": "Username",
-      "description": "Optional username for basic auth or as an override for OAuth2 client credentials.",
+      "description": "Optional username for basic auth or as an override for oauth2_client_credentials.",
       "envVar": "TIMEBASE_USERNAME"
     },
     {
       "name": "Password",
-      "description": "Optional password for basic auth. Mutually exclusive with OAuth2 client credentials.",
+      "description": "Optional password for basic auth.",
       "envVar": "TIMEBASE_PASSWORD",
       "sensitive": true
     },
@@ -26,33 +36,33 @@
     },
     {
       "name": "TimeBase HTTP URL",
-      "description": "Optional TimeBase HTTP API base URL override.",
+      "description": "Optional TimeBase HTTP API base URL override for OAuth discovery and HTTP diagnostics.",
       "envVar": "TIMEBASE_HTTP_URL"
     },
     {
       "name": "OAuth2 token URL",
-      "description": "Optional OAuth2 token endpoint for client credentials auth.",
+      "description": "Optional OAuth2 token endpoint for outbound service-account client credentials.",
       "envVar": "TIMEBASE_OAUTH2_TOKEN_URL"
     },
     {
       "name": "OAuth2 client ID",
-      "description": "Optional OAuth2 client ID.",
+      "description": "Optional OAuth2 client ID for service-account auth or local interactive login override.",
       "envVar": "TIMEBASE_OAUTH2_CLIENT_ID"
     },
     {
       "name": "OAuth2 client secret",
-      "description": "Optional OAuth2 client secret.",
+      "description": "Optional OAuth2 client secret for service-account auth.",
       "envVar": "TIMEBASE_OAUTH2_CLIENT_SECRET",
       "sensitive": true
     },
     {
       "name": "OAuth2 scope",
-      "description": "Optional space-delimited OAuth2 scopes.",
+      "description": "Optional space-delimited OAuth2 scopes for service-account or local interactive auth.",
       "envVar": "TIMEBASE_OAUTH2_SCOPE"
     },
     {
       "name": "OAuth2 token params",
-      "description": "Optional JSON object of extra OAuth2 token form parameters.",
+      "description": "Optional JSON object of extra client-credentials token form parameters.",
       "envVar": "TIMEBASE_OAUTH2_TOKEN_PARAMS"
     },
     {
@@ -71,6 +81,22 @@
       "envVar": "DXAPI_SSL_TRUST_ALL"
     },
     {
+      "name": "WebAdmin URL",
+      "description": "Optional TimeBase WebAdmin base URL, for example http://localhost:8099.",
+      "envVar": "TIMEBASE_WEBADMIN_URL"
+    },
+    {
+      "name": "WebAdmin username",
+      "description": "Optional username for WebAdmin built-in password auth.",
+      "envVar": "TIMEBASE_WEBADMIN_USERNAME"
+    },
+    {
+      "name": "WebAdmin password",
+      "description": "Optional password for WebAdmin built-in password auth.",
+      "envVar": "TIMEBASE_WEBADMIN_PASSWORD",
+      "sensitive": true
+    },
+    {
       "name": "MCP host",
       "description": "Optional loopback host used for local interactive OAuth redirects.",
       "envVar": "MCP_HOST"
@@ -79,6 +105,11 @@
       "name": "MCP port",
       "description": "Optional loopback port used for local interactive OAuth redirects.",
       "envVar": "MCP_PORT"
+    },
+    {
+      "name": "Operation timeout (seconds)",
+      "description": "Optional per-operation timeout in seconds (0 disables; defaults to 60).",
+      "envVar": "MCP_OPERATION_TIMEOUT_SECONDS"
     },
     {
       "name": "Log level",
