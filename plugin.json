@@ -1,4 +1,14 @@
 {
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "timebase",
-  "description": "Connect your AI agent to TimeBase, a high-performance database for financial market and other time-series data, via MCP tools and skills for QQL query and TimeBase client code generation."
+  "version": "0.1.9",
+  "description": "Connect your AI agent to TimeBase, a high-performance database for financial market and other time-series data, via MCP tools and skills for QQL query and TimeBase client code generation.",
+  "author": {
+    "name": "EPAM Systems",
+    "url": "https://www.epam.com/"
+  },
+  "homepage": "https://github.com/epam/TimeBase-Agent-Plugins",
+  "repository": "https://github.com/epam/TimeBase-Agent-Plugins",
+  "license": "Apache-2.0",
+  "keywords": ["timebase", "time-series", "db", "qql", "financial-data"]
 }

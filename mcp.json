@@ -1,6 +1,8 @@
 {
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
   "mcpServers": {
     "timebase": {
+      "type": "stdio",
       "command": "uvx",
       "args": ["-p", "3.14", "--from", "timebase-mcp[all]==0.2.9", "timebase-mcp"],
       "env": {
