@@ -11,9 +11,10 @@ permissions:
   contents: read
 
 env:
-  NODE_VERSION: '24'
-  CLAUDE_CODE_VERSION: '2.1.308'
-  VALLY_VERSION: '0.12.0'
+  NODE_VERSION: '26'
+  CLAUDE_CODE_VERSION: '2.1.347'
+  CODEX_VERSION: '0.177.4'
+  VALLY_VERSION: '0.20.0'
   CURSOR_VALIDATOR_REV: '46216072ac5750f782f95bb325b4d12b7c3ae9c9'
 
 jobs:
@@ -49,6 +50,7 @@ jobs:
           import re
 
           manifests = [
+              Path("plugin.json"),
               Path(".claude-plugin/plugin.json"),
               Path(".codex-plugin/plugin.json"),
               Path(".cursor-plugin/plugin.json"),
@@ -91,11 +93,20 @@ jobs:
         run: |
           npm install --global --prefix "${RUNNER_TEMP}/validators" \
             "@anthropic-ai/claude-code@${CLAUDE_CODE_VERSION}" \
+            "@openai/codex@${CODEX_VERSION}" \
             "@microsoft/vally-cli@${VALLY_VERSION}"
           echo "${RUNNER_TEMP}/validators/bin" >> "${GITHUB_PATH}"
           node --version
           "${RUNNER_TEMP}/validators/bin/claude" --version
+          "${RUNNER_TEMP}/validators/bin/codex" --version
           "${RUNNER_TEMP}/validators/bin/vally" --version
+
+      - name: Install Antigravity CLI
+        id: agy-install
+        run: |
+          curl -fsSL https://antigravity.google/cli/install.sh | bash
+          echo "${HOME}/.local/bin" >> "${GITHUB_PATH}"
+          "${HOME}/.local/bin/agy" --version
 
       - name: Prepare Cursor validator
         id: upstream-validators
@@ -103,6 +114,10 @@ jobs:
           curl --fail --silent --show-error --location --retry 3 --max-time 60 \
             "https://raw.githubusercontent.com/cursor/plugin-template/${CURSOR_VALIDATOR_REV}/scripts/validate-template.mjs" \
             --output "${RUNNER_TEMP}/validators/validate-template.mjs"
+
+      - name: Validate Agent Plugins v1.0.0 manifest and MCP config
+        id: agent-plugin
+        run: node scripts/validate-agent-plugin.mjs
 
       - name: Validate Cursor plugin and marketplace
         id: cursor
@@ -120,6 +135,19 @@ jobs:
         id: claude-skills
         run: claude plugin validate skills
 
+      - name: Validate Codex plugin and marketplace
+        id: codex
+        env:
+          CODEX_HOME: ${{ runner.temp }}/codex-home
+        run: |
+          mkdir -p "${CODEX_HOME}"
+          codex plugin marketplace add .
+          codex plugin add timebase@timebase-plugins
+
+      - name: Validate Antigravity plugin
+        id: antigravity
+        run: agy plugin validate .
+
       - name: Validate skill metadata and references with Vally
         id: vally
         run: vally lint ./skills --verbose
@@ -130,17 +158,21 @@ jobs:
           cat >> "${GITHUB_STEP_SUMMARY}" <<'EOF'
           ## Release validation
 
-          Configured versions: Node.js ${{ env.NODE_VERSION }}, Claude Code ${{ env.CLAUDE_CODE_VERSION }}, Vally CLI ${{ env.VALLY_VERSION }}, Cursor validator script `${{ env.CURSOR_VALIDATOR_REV }}`.
+          Configured versions: Node.js ${{ env.NODE_VERSION }}, Claude Code ${{ env.CLAUDE_CODE_VERSION }}, Codex ${{ env.CODEX_VERSION }}, Vally CLI ${{ env.VALLY_VERSION }}, Cursor validator script `${{ env.CURSOR_VALIDATOR_REV }}`.
 
           | Check | Result |
           | --- | --- |
           | Release version | ${{ steps.version.outcome }} |
           | Validator installation | ${{ steps.validators.outcome }} |
+          | Antigravity CLI setup | ${{ steps.agy-install.outcome }} |
           | Validator script setup | ${{ steps.upstream-validators.outcome }} |
+          | Agent Plugins v1.0.0 manifest and MCP | ${{ steps.agent-plugin.outcome }} |
           | Cursor plugin and marketplace | ${{ steps.cursor.outcome }} |
           | Claude Code plugin manifest | ${{ steps.claude-plugin.outcome }} |
           | Claude Code marketplace manifest | ${{ steps.claude-marketplace.outcome }} |
           | Claude Code skills | ${{ steps.claude-skills.outcome }} |
+          | Codex plugin and marketplace | ${{ steps.codex.outcome }} |
+          | Antigravity plugin | ${{ steps.antigravity.outcome }} |
           | Vally skill metadata and references | ${{ steps.vally.outcome }} |
 
           EOF
